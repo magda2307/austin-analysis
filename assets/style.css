@@ -1,0 +1,74 @@
+/* Custom Streamlit Styling for Premium Look */
+
+/* General background and typography adjustments */
+.stApp {
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+/* Subtle box shadows for metric containers */
+div[data-testid="stMetric"] {
+    background-color: var(--secondary-background-color);
+    color: var(--text-color);
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    text-align: center;
+}
+
+div[data-testid="stMetricValue"] {
+    font-size: 2.2rem;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.stApp [data-testid="block-container"] {
+    padding-left: 5rem !important;
+    padding-right: 5rem !important;
+    max-width: 1400px;
+}
+
+div[data-testid="stMetric"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Button styling */
+.stButton > button {
+    border-radius: 8px !important;
+    transition: all 0.3s ease !important;
+    font-weight: 500 !important;
+}
+
+.stButton > button:hover {
+    box-shadow: 0 4px 8px rgba(43, 92, 143, 0.2) !important;
+    transform: translateY(-1px) !important;
+}
+
+/* Container styling */
+[data-testid="stVerticalBlock"] > [style*="flex-direction: column;"] > [data-testid="stVerticalBlock"] {
+    background-color: var(--secondary-background-color);
+    color: var(--text-color);
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* Sidebar styling */
+[data-testid="stSidebar"] {
+    background-color: var(--secondary-background-color);
+    border-right: 1px solid rgba(128, 128, 128, 0.2);
+}
+
+/* Headers */
+h1, h2, h3 {
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+/* Dataframe and tables */
+[data-testid="stDataFrame"] > div {
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
