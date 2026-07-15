@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Predykcja adopcji i czasu pobytu w Austin Animal Center</title>
+  <style>
+    @page { size: 13.333in 7.5in; margin: 0; }
+
+    :root {
+      --navy: #173854;
+      --navy-deep: #102a42;
+      --blue: #3d7194;
+      --blue-pale: #dbe6ed;
+      --red: #a63a32;
+      --gold: #9a742d;
+      --ink: #172431;
+      --muted: #5d6974;
+      --line: #c4ccd1;
+      --paper: #f5f2ea;
+      --surface: #fbfaf6;
+      --sand: #ebe2ca;
+      --space-xs: .04in;
+      --space-sm: .08in;
+      --space-md: .14in;
+      --space-lg: .22in;
+      font-size: 16pt;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      width: 13.333in;
+      height: 7.5in;
+      margin: 0;
+      overflow: hidden;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Aptos, "Segoe UI", sans-serif;
+      font-kerning: normal;
+    }
+
+    body {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .poster {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-rows: .90in 1.34in 1fr .42in;
+      background: var(--paper);
+    }
+
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 2.42in;
+      gap: var(--space-lg);
+      align-items: center;
+      padding: .12in .38in .11in;
+      color: #f8f6f0;
+      background: var(--navy);
+      border-bottom: .045in solid var(--red);
+    }
+
+    .eyebrow,
+    .section-title,
+    .metric-kicker,
+    .status,
+    .chart-head,
+    .timeline-label {
+      margin: 0;
+      font-size: .48rem;
+      line-height: 1.15;
+      font-weight: 750;
+      letter-spacing: .105em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow { margin-bottom: .045in; color: #bac9d5; }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.40rem;
+      line-height: 1;
+      letter-spacing: -.022em;
+    }
+
+    .subtitle {
+      margin: .045in 0 0;
+      color: #d4dee5;
+      font-size: .57rem;
+      line-height: 1.2;
+    }
+
+    .author-block {
+      padding-left: .17in;
+      border-left: 1px solid rgba(248,246,240,.34);
+    }
+
+    .author {
+      margin: 0 0 .04in;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: .78rem;
+      font-weight: 700;
+    }
+
+    .author-meta {
+      margin: 0;
+      color: #cad5dd;
+      font-size: .45rem;
+      line-height: 1.35;
+    }
+
+    .result-strip {
+      display: grid;
+      grid-template-columns: 2.45in 3.13in 3.13in minmax(0, 1fr);
+      padding: 0 .38in;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .result-block {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: .13in .20in .12in;
+    }
+
+    .result-block:first-child { padding-left: 0; }
+    .result-block:last-child { padding-right: 0; }
+    .result-block + .result-block { border-left: 1px solid var(--line); }
+
+    .metric-kicker { margin-bottom: .045in; color: var(--muted); }
+
+    .dataset-main {
+      color: var(--navy);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.62rem;
+      line-height: .93;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dataset-text {
+      margin: .045in 0 0;
+      color: var(--muted);
+      font-size: .46rem;
+      line-height: 1.27;
+    }
+
+    .dataset-text strong { color: var(--navy-deep); }
+
+    .model-line {
+      display: flex;
+      align-items: baseline;
+      gap: .08in;
+    }
+
+    .model-name {
+      color: var(--navy-deep);
+      font-size: .66rem;
+      line-height: 1;
+      font-weight: 750;
+    }
+
+    .task-name { color: var(--muted); font-size: .43rem; }
+
+    .metric-main {
+      display: flex;
+      align-items: baseline;
+      gap: .08in;
+      margin-top: .035in;
+      color: var(--navy);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.37rem;
+      line-height: .92;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .regression .metric-main { color: var(--red); }
+
+    .metric-main small {
+      color: var(--muted);
+      font-family: Aptos, "Segoe UI", sans-serif;
+      font-size: .46rem;
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .metric-detail {
+      margin: .045in 0 0;
+      color: var(--muted);
+      font-size: .44rem;
+      line-height: 1.27;
+    }
+
+    .metric-detail strong { color: var(--ink); }
+
+    .timeline-label { margin-bottom: .065in; color: var(--muted); }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: 1.35fr .68fr .68fr .92fr;
+      min-height: .48in;
+      border-top: 2px solid var(--navy);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .period {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: .045in .05in;
+      color: var(--navy-deep);
+      font-size: .42rem;
+      line-height: 1.18;
+      font-weight: 700;
+    }
+
+    .period + .period { border-left: 1px solid var(--line); }
+    .period span { margin-top: .018in; color: var(--muted); font-size: .38rem; font-weight: 400; }
+    .period.train { background: #e4ecf1; }
+    .period.cal { background: #ece8dc; }
+    .period.select { background: #efe3c9; }
+    .period.test { background: #efdcd8; }
+
+    .body-grid {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 7.78in minmax(0, 1fr);
+      padding: .17in .38in .14in;
+    }
+
+    .research {
+      min-width: 0;
+      display: grid;
+      grid-template-rows: auto 1.65in minmax(0, 1fr);
+      padding-right: .22in;
+    }
+
+    .evidence {
+      min-width: 0;
+      display: grid;
+      grid-template-rows: auto 2.15in auto 1fr auto;
+      padding-left: .22in;
+      border-left: 1px solid var(--line);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: baseline;
+      gap: .075in;
+      margin-bottom: .09in;
+      color: var(--navy);
+    }
+
+    .section-title .index {
+      color: var(--red);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: .94rem;
+      letter-spacing: 0;
+    }
+
+    .hypotheses {
+      display: grid;
+      grid-template-columns: 1.06fr .97fr .97fr;
+      min-height: 0;
+      border-top: 2px solid var(--navy);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hypothesis {
+      min-width: 0;
+      padding: .10in .16in .08in;
+    }
+
+    .hypothesis:first-child { padding-left: 0; }
+    .hypothesis:last-child { padding-right: 0; }
+    .hypothesis + .hypothesis { border-left: 1px solid var(--line); }
+
+    .hypothesis-title {
+      display: grid;
+      grid-template-columns: .34in 1fr;
+      gap: .055in;
+      align-items: start;
+    }
+
+    .hypothesis-code {
+      display: block;
+      color: var(--red);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: .84rem;
+      line-height: 1;
+      font-weight: 700;
+    }
+
+    .hypothesis h2 {
+      display: block;
+      margin: 0;
+      color: var(--navy-deep);
+      font-size: .56rem;
+      line-height: 1.24;
+    }
+
+    .status { margin: .055in 0 .045in; color: var(--gold); font-size: .40rem; }
+
+    .hypothesis p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .46rem;
+      line-height: 1.3;
+    }
+
+    .hypothesis strong { color: var(--ink); }
+
+    .age-figure {
+      min-height: 0;
+      margin: .12in 0 0;
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+    }
+
+    .figure-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: .15in;
+      margin-bottom: .065in;
+    }
+
+    .figure-title {
+      margin: 0;
+      color: var(--navy-deep);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: .72rem;
+      line-height: 1.1;
+    }
+
+    .figure-context {
+      margin: 0;
+      color: var(--muted);
+      font-size: .40rem;
+      line-height: 1.2;
+      text-align: right;
+    }
+
+    .chart-head,
+    .chart-row {
+      display: grid;
+      grid-template-columns: .62in 2.15in .46in 2.15in .48in;
+      gap: .075in;
+      align-items: center;
+    }
+
+    .chart-head {
+      min-height: .31in;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .chart-head .rate-head { grid-column: 2 / 4; }
+    .chart-head .days-head { grid-column: 4 / 6; }
+
+    .chart-rows {
+      min-height: 0;
+      display: grid;
+      grid-template-rows: repeat(4, 1fr);
+    }
+
+    .chart-row { min-height: .36in; }
+
+    .age-label {
+      color: var(--navy-deep);
+      font-size: .48rem;
+      font-weight: 750;
+    }
+
+    .track {
+      height: .16in;
+      overflow: hidden;
+      background: var(--blue-pale);
+    }
+
+    .fill { height: 100%; background: var(--blue); }
+    .fill.days { background: var(--navy); }
+    .chart-row:last-child .fill.days { background: var(--red); }
+
+    .chart-value {
+      text-align: right;
+      color: var(--navy-deep);
+      font-size: .45rem;
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .figure-note {
+      margin: .045in 0 0;
+      color: var(--muted);
+      font-size: .39rem;
+      line-height: 1.23;
+    }
+
+    .screen {
+      position: relative;
+      overflow: hidden;
+      background: #f9f8f4;
+      border: 1px solid #aebbc4;
+    }
+
+    .screen::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-top: .12in solid var(--navy-deep);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .screen img {
+      position: absolute;
+      width: 6.35in;
+      height: auto;
+      left: -.77in;
+      top: -.98in;
+    }
+
+    .screen-caption {
+      margin: .06in 0 .08in;
+      color: var(--muted);
+      font-size: .40rem;
+      line-height: 1.24;
+    }
+
+    .conclusions {
+      display: grid;
+      align-content: start;
+      border-top: 2px solid var(--navy);
+    }
+
+    .conclusion {
+      display: grid;
+      grid-template-columns: .27in 1fr;
+      gap: .075in;
+      align-items: start;
+      padding: .075in 0;
+    }
+
+    .conclusion + .conclusion { border-top: 1px solid var(--line); }
+
+    .conclusion-number {
+      color: var(--red);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: .72rem;
+      line-height: 1;
+      font-weight: 700;
+    }
+
+    .conclusion p {
+      margin: 0;
+      color: var(--ink);
+      font-size: .47rem;
+      line-height: 1.3;
+    }
+
+    .conclusion strong { color: var(--navy-deep); }
+
+    .limits {
+      margin: .075in 0 0;
+      padding: .075in .10in;
+      color: #554526;
+      background: var(--sand);
+      border-top: 1px solid #d3c49e;
+      border-bottom: 1px solid #d3c49e;
+      font-size: .40rem;
+      line-height: 1.25;
+    }
+
+    .footer {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: .20in;
+      align-items: center;
+      padding: .07in .38in .08in;
+      color: #f8f6f0;
+      background: var(--navy-deep);
+    }
+
+    .takeaway {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: .56rem;
+      line-height: 1.2;
+    }
+
+    .takeaway strong { color: #efb6b1; }
+
+    .footer-meta {
+      margin: 0;
+      color: #c0ccd5;
+      font-size: .37rem;
+      line-height: 1.25;
+      text-align: right;
+    }
+
+    .footer-meta a { color: #dce5eb; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="poster" aria-label="Jednoslajdowa prezentacja wyników pracy magisterskiej">
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">Wyniki pracy magisterskiej · PJATK · Informatyka, Data Science</p>
+        <h1>Predykcja adopcji i czasu pobytu w Austin Animal Center</h1>
+        <p class="subtitle">Modele wykorzystują wyłącznie informacje dostępne w chwili przyjęcia zwierzęcia</p>
+      </div>
+      <div class="author-block">
+        <p class="author">Magdalena Sokolowska</p>
+        <p class="author-meta">Nr albumu S32924 · Warszawa, 2026<br>Promotor: prof. dr hab. Grzegorz Wójcik</p>
+      </div>
+    </header>
+
+    <section class="result-strip" aria-label="Najważniejsze dane i wyniki">
+      <article class="result-block">
+        <p class="metric-kicker">Dane AAC, 2013-2025</p>
+        <div class="dataset-main">162 355</div>
+        <p class="dataset-text">dopasowanych epizodów<br><strong>82 593 adopcje · 50,87%</strong></p>
+      </article>
+
+      <article class="result-block classification">
+        <p class="metric-kicker">Końcowy test 2024-2025</p>
+        <div class="model-line"><span class="model-name">CatBoost</span><span class="task-name">klasyfikacja adopcji</span></div>
+        <div class="metric-main">0,885 <small>PR-AUC</small></div>
+        <p class="metric-detail"><strong>ROC-AUC 0,841 · F1 0,817.</strong> Model wybrano za najwyższy PR-AUC w 2023 roku.</p>
+      </article>
+
+      <article class="result-block regression">
+        <p class="metric-kicker">Końcowy test 2024-2025</p>
+        <div class="model-line"><span class="model-name">Random Forest</span><span class="task-name">czas pobytu</span></div>
+        <div class="metric-main">20,07 <small>dnia MAE</small></div>
+        <p class="metric-detail"><strong>MedAE 10,82 · RMSE 35,82.</strong> Model wybrano według MAE spośród modeli końcowej ewaluacji.</p>
+      </article>
+
+      <article class="result-block">
+        <p class="timeline-label">Ocena chronologiczna</p>
+        <div class="timeline" aria-label="Podział danych według czasu">
+          <div class="period train">Trening<span>2013-2021</span></div>
+          <div class="period cal">Kalibracja<span>2022</span></div>
+          <div class="period select">Wybór<span>2023</span></div>
+          <div class="period test">Test<span>2024-2025</span></div>
+        </div>
+        <p class="metric-detail">Późniejszy okres testowy ogranicza ryzyko przecieku informacji między latami.</p>
+      </article>
+    </section>
+
+    <section class="body-grid">
+      <article class="research">
+        <div class="section-title"><span class="index">01</span><span>Hipotezy badawcze i wyniki</span></div>
+
+        <div class="hypotheses">
+          <section class="hypothesis">
+            <div class="hypothesis-title"><span class="hypothesis-code">H1</span><h2>Model wykorzystywał kontekst przyjęcia co najmniej tak mocno jak wygląd.</h2></div>
+            <p class="status">Częściowo wsparta opisowo i predykcyjnie</p>
+            <p>Średni |SHAP| wyniósł <strong>0,2223 dla kontekstu przyjęcia</strong> oraz 0,1499 dla wyglądu. Rasa nadal była silną cechą.</p>
+          </section>
+
+          <section class="hypothesis">
+            <div class="hypothesis-title"><span class="hypothesis-code">H2</span><h2>Wyniki różniły się między porami roku.</h2></div>
+            <p class="status">Wsparcie opisowe · sezon drugorzędny predykcyjnie</p>
+            <p>Adopcje: <strong>48,99% wiosną i 52,50% zimą.</strong> Mediana pobytu: 5,96 dnia zimą i 7,00 latem.</p>
+          </section>
+
+          <section class="hypothesis">
+            <div class="hypothesis-title"><span class="hypothesis-code">H3</span><h2>Wiek wiązał się z adopcją i czasem do adopcji.</h2></div>
+            <p class="status">Wsparcie opisowe · wiek istotny predykcyjnie</p>
+            <p>Wskaźnik adopcji spadał z <strong>59,7% dla Baby do 31,0% dla Senior.</strong> Czas dotyczy wyłącznie adoptowanych.</p>
+          </section>
+        </div>
+
+        <figure class="age-figure">
+          <div class="figure-title-row">
+            <figcaption class="figure-title">Wiek a adopcja: dwa wyniki dla tych samych grup</figcaption>
+            <p class="figure-context">Wskaźnik adopcji: wszystkie epizody · czas: tylko zwierzęta adoptowane</p>
+          </div>
+
+          <div class="chart-head" aria-hidden="true">
+            <span class="rate-head">Wskaźnik adopcji</span>
+            <span class="days-head">Mediana dni do adopcji</span>
+          </div>
+
+          <div class="chart-rows" role="img" aria-label="Wskaźnik adopcji i mediana czasu do adopcji według grupy wieku">
+            <div class="chart-row">
+              <span class="age-label">Baby</span>
+              <div class="track"><div class="fill" style="width:99.5%"></div></div><span class="chart-value">59,7%</span>
+              <div class="track"><div class="fill days" style="width:58.6%"></div></div><span class="chart-value">14,08</span>
+            </div>
+            <div class="chart-row">
+              <span class="age-label">Young</span>
+              <div class="track"><div class="fill" style="width:79.2%"></div></div><span class="chart-value">47,5%</span>
+              <div class="track"><div class="fill days" style="width:50.3%"></div></div><span class="chart-value">12,09</span>
+            </div>
+            <div class="chart-row">
+              <span class="age-label">Adult</span>
+              <div class="track"><div class="fill" style="width:65.9%"></div></div><span class="chart-value">39,6%</span>
+              <div class="track"><div class="fill days" style="width:71.1%"></div></div><span class="chart-value">17,09</span>
+            </div>
+            <div class="chart-row">
+              <span class="age-label">Senior</span>
+              <div class="track"><div class="fill" style="width:51.6%"></div></div><span class="chart-value">31,0%</span>
+              <div class="track"><div class="fill days" style="width:100%"></div></div><span class="chart-value">24,02</span>
+            </div>
+          </div>
+
+          <p class="figure-note">Baby miały dłuższą medianę niż Young, dlatego praca nie traktuje czasu do adopcji jako ściśle monotonicznego trendu wieku.</p>
+        </figure>
+      </article>
+
+      <aside class="evidence">
+        <div class="section-title"><span class="index">02</span><span>Dashboard, wnioski i granice</span></div>
+
+        <div class="screen" aria-label="Zrzut ekranu aplikacji Streamlit">
+          <img src="reports/figures/streamlit_ui_tab4_full.png" alt="Dashboard Streamlit, zakładka o wiarygodności i ograniczeniach metodologicznych">
+        </div>
+        <p class="screen-caption">Dashboard łączy wyniki modeli, wyjaśnienia SHAP oraz jawne ograniczenia interpretacji.</p>
+
+        <div class="conclusions">
+          <div class="conclusion">
+            <span class="conclusion-number">1</span>
+            <p><strong>Klasyfikacja zachowała jakość w późniejszym okresie.</strong> CatBoost osiągnął PR-AUC 0,885 na teście 2024-2025.</p>
+          </div>
+          <div class="conclusion">
+            <span class="conclusion-number">2</span>
+            <p><strong>Model najmocniej wykorzystywał wiek, informację o imieniu i kontekst przyjęcia.</strong> Wynik opisuje zależność, nie przyczynę.</p>
+          </div>
+          <div class="conclusion">
+            <span class="conclusion-number">3</span>
+            <p><strong>Przygotowałam odtwarzalny system badawczy.</strong> Obejmuje potok danych, modele, rejestry uruchomień, testy jakości i aplikację Streamlit.</p>
+          </div>
+        </div>
+
+        <p class="limits"><strong>Granice:</strong> jedno schronisko AAC, obserwacje prawostronnie cenzurowane i brak podstaw do wnioskowania przyczynowego. System ma wspierać personel schroniska.</p>
+      </aside>
+    </section>
+
+    <footer class="footer">
+      <p class="takeaway"><strong>Najważniejszy wynik:</strong> CatBoost utrzymał PR-AUC 0,885 na późniejszym teście, a dashboard udostępnia wynik wraz z jego ograniczeniami.</p>
+      <p class="footer-meta">Austin Open Data · CatBoost · Random Forest · SHAP · Streamlit<br><a href="https://github.com/magda2307/austin-analysis">github.com/magda2307/austin-analysis</a></p>
+    </footer>
+  </main>
+</body>
+</html>
