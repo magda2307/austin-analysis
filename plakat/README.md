@@ -8,6 +8,7 @@ Ten katalog zawiera kompletny, samodzielny pakiet plakatu „Predykcja adopcji i
 - `plakat.pdf` — gotowy eksport plakatu do wyświetlenia, wysłania lub wydruku.
 - `praca_magisterska_zrodlowa.pdf` — pełna praca magisterska, na podstawie której przygotowano treść plakatu.
 - `reports/figures/streamlit_ui_tab4_full.png` — zrzut dashboardu używany przez `plakat.html`. Ścieżka katalogów jest celowo zachowana, dlatego HTML działa bez zmian po sklonowaniu repozytorium.
+- `obrazy/` — unikalne podglądy i zrzuty ekranu wygenerowane podczas przygotowania plakatu oraz kontroli dashboardu.
 
 ## Jak otworzyć plakat
 
@@ -16,6 +17,16 @@ Ten katalog zawiera kompletny, samodzielny pakiet plakatu „Predykcja adopcji i
 3. Nie przenoś samego pliku HTML bez podkatalogu `reports`, ponieważ zawiera on obraz używany w plakacie.
 
 GitHub pokazuje pliki HTML jako kod źródłowy. Aby zobaczyć gotowy układ, pobierz katalog i otwórz HTML lokalnie. Plik `plakat.pdf` można podejrzeć bezpośrednio w interfejsie GitHuba.
+
+## Obrazy wygenerowane
+
+- `obrazy/podglad_plakatu.png` — pełny podgląd finalnego plakatu w rozdzielczości 1920 × 1080 px.
+- `obrazy/aac-dashboard-polish-final.png` — finalny podgląd polskiej wersji dashboardu.
+- `obrazy/aac-dashboard-polish-proof.png` — wcześniejszy zrzut kontrolny polskiej wersji dashboardu.
+- `obrazy/aac-dashboard-zip-proof.png` — zrzut kontrolny angielskiej wersji z pakietu dystrybucyjnego.
+- `reports/figures/streamlit_ui_tab4_full.png` — obraz osadzony bezpośrednio w plakacie HTML.
+
+Identyczna kopia podglądu plakatu występowała także w katalogu `PREZENTACJA_3_MIN_FINAL_S32924`; w tym pakiecie zapisano ją tylko raz. Automatyczne rendery stron PDF, wielokrotne kopie wykresów z katalogów audytowych i obrazy zawierające podpis nie są publikowane jako galeria, ponieważ są pośrednimi, zduplikowanymi albo wrażliwymi artefaktami technicznymi.
 
 ## Jak zmienić plakat
 
