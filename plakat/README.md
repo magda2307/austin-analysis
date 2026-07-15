@@ -9,6 +9,7 @@ Ten katalog zawiera kompletny, samodzielny pakiet plakatu „Predykcja adopcji i
 - `praca_magisterska_zrodlowa.pdf` — pełna praca magisterska, na podstawie której przygotowano treść plakatu.
 - `reports/figures/streamlit_ui_tab4_full.png` — zrzut dashboardu używany przez `plakat.html`. Ścieżka katalogów jest celowo zachowana, dlatego HTML działa bez zmian po sklonowaniu repozytorium.
 - `obrazy/` — unikalne podglądy i zrzuty ekranu wygenerowane podczas przygotowania plakatu oraz kontroli dashboardu.
+- `wykresy/` — komplet 49 kanonicznych wykresów analitycznych wraz z osobnym manifestem i wskazaniem wykresów najbardziej przydatnych do poprawy plakatu.
 
 ## Jak otworzyć plakat
 
@@ -17,6 +18,18 @@ Ten katalog zawiera kompletny, samodzielny pakiet plakatu „Predykcja adopcji i
 3. Nie przenoś samego pliku HTML bez podkatalogu `reports`, ponieważ zawiera on obraz używany w plakacie.
 
 GitHub pokazuje pliki HTML jako kod źródłowy. Aby zobaczyć gotowy układ, pobierz katalog i otwórz HTML lokalnie. Plik `plakat.pdf` można podejrzeć bezpośrednio w interfejsie GitHuba.
+
+## Praca na innym komputerze
+
+Dopóki pull request nie zostanie scalony do `main`, pobierz repozytorium i przełącz się na branch z pakietem plakatu:
+
+```powershell
+git clone https://github.com/magda2307/austin-analysis.git
+Set-Location austin-analysis
+git switch agent/dodaj-plakat
+```
+
+Po scaleniu PR-a wystarczy zwykłe sklonowanie głównej gałęzi. Wszystkie materiały potrzebne do pracy nad plakatem będą wtedy w `plakat/`: HTML, oba PDF-y, podglądy, obraz dashboardu oraz komplet wykresów.
 
 ## Obrazy wygenerowane
 
